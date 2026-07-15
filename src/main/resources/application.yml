@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: medicinecheck
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

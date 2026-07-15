@@ -11,7 +11,15 @@ MedicineCheck is a backend-first medication reconciliation prototype for patient
 
 The bundled interaction data is deliberately small and must be replaced or supplemented with a licensed drug knowledge base before clinical use.
 
-## Run
+## Run the Java backend
+
+```bash
+mvn spring-boot:run
+```
+
+Swagger UI is available at `http://localhost:8080/swagger-ui.html`. Actuator health is exposed at `/actuator/health`.
+
+## Run the legacy Python prototype
 
 ```bash
 python -m pip install -e '.[test]'
@@ -21,29 +29,29 @@ uvicorn medicinecheck.api:app --reload
 ## Example request
 
 ```bash
-curl -X POST http://localhost:8000/reconcile \
+curl -X POST http://localhost:8080/api/v1/reconciliations \
   -H 'content-type: application/json' \
   -d '{
-    "patient_id": "patient-1",
+    "patientId": "patient-1",
     "medications": [
       {
         "id": "rx-1",
         "name": "Warfarin",
-        "active_ingredient": "warfarin",
-        "therapeutic_class": "anticoagulant",
+        "activeIngredient": "warfarin",
+        "therapeuticClass": "anticoagulant",
         "dose": "5 mg",
-        "frequency_per_day": 1,
-        "scheduled_times": ["08:00"],
+        "frequencyPerDay": 1,
+        "scheduledTimes": ["08:00"],
         "prescriber": "Dr A"
       },
       {
         "id": "rx-2",
         "name": "Ibuprofen",
-        "active_ingredient": "ibuprofen",
-        "therapeutic_class": "NSAID",
+        "activeIngredient": "ibuprofen",
+        "therapeuticClass": "NSAID",
         "dose": "200 mg",
-        "frequency_per_day": 3,
-        "scheduled_times": ["08:00", "14:00", "20:00"],
+        "frequencyPerDay": 3,
+        "scheduledTimes": ["08:00", "14:00", "20:00"],
         "prescriber": "Dr B"
       }
     ]
